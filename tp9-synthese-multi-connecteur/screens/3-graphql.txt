@@ -1,0 +1,32 @@
+# { bankAccountByRib(rib: "RIB_5") { rib amount accountStatus customer { identityRef firstname } } }
+{
+    "data": {
+        "bankAccountByRib": {
+            "rib": "RIB_5",
+            "amount": 5000.0,
+            "accountStatus": "OPENED",
+            "customer": {
+                "identityRef": "A500",
+                "firstname": "Sara"
+            }
+        }
+    }
+}
+
+# mutation { addWirerTransfer(dto: {ribFrom: "RIB_1", ribTo: "RIB_5", amount: 1000, username: "user1"}) { message transactionFrom { transactionType amount } transactionTo { transactionType amount } } }
+{
+    "data": {
+        "addWirerTransfer": {
+            "message": "the transfer of an amount of 1000.0 from the RIB_1 bank account to RIB_5 was carried out successfully",
+            "transactionFrom": {
+                "transactionType": "DEBIT",
+                "amount": 1000.0
+            },
+            "transactionTo": {
+                "transactionType": "CREDIT",
+                "amount": 1000.0
+            }
+        }
+    }
+}
+

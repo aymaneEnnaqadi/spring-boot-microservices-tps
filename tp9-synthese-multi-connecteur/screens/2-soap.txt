@@ -1,0 +1,87 @@
+# customers
+<p:customers/>
+<?xml version="1.0"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <ns2:customersResponse xmlns:ns2="http://soap.presentation.multiconnector.formations.ma/">
+      <Customer>
+        <firstname>FIRST_NAME1</firstname>
+        <id>1</id>
+        <identityRef>A100</identityRef>
+        <lastname>LAST_NAME1</lastname>
+        <username>user1</username>
+      </Customer>
+      <Customer>
+        <firstname>FIRST_NAME2</firstname>
+        <id>2</id>
+        <identityRef>A200</identityRef>
+        <lastname>LAST_NAME2</lastname>
+        <username>user2</username>
+      </Customer>
+      <Customer>
+        <firstname>Sara</firstname>
+        <id>5</id>
+        <identityRef>A500</identityRef>
+        <lastname>Alami</lastname>
+        <username>user5</username>
+      </Customer>
+      <Customer>
+        <firstname>FIRST_NAME8</firstname>
+        <id>4</id>
+        <identityRef>A800</identityRef>
+        <lastname>LAST_NAME8</lastname>
+        <username>user4</username>
+      </Customer>
+      <Customer>
+        <firstname>FIRST_NAME9</firstname>
+        <id>3</id>
+        <identityRef>A900</identityRef>
+        <lastname>LAST_NAME9</lastname>
+        <username>user3</username>
+      </Customer>
+    </ns2:customersResponse>
+  </soap:Body>
+</soap:Envelope>
+
+# customerByIdentity
+<p:customerByIdentity><identity>A500</identity></p:customerByIdentity>
+<?xml version="1.0"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <ns2:customerByIdentityResponse xmlns:ns2="http://soap.presentation.multiconnector.formations.ma/">
+      <Customer>
+        <firstname>Sara</firstname>
+        <id>5</id>
+        <identityRef>A500</identityRef>
+        <lastname>Alami</lastname>
+        <username>user5</username>
+      </Customer>
+    </ns2:customerByIdentityResponse>
+  </soap:Body>
+</soap:Envelope>
+
+# createBankAccount
+<p:createBankAccount><bankAccountRequest><amount>5000</amount><customerIdentityRef>A500</customerIdentityRef><rib>RIB_5</rib></bankAccountRequest></p:createBankAccount>
+<?xml version="1.0"?>
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+  <soap:Body>
+    <ns2:createBankAccountResponse xmlns:ns2="http://soap.presentation.multiconnector.formations.ma/">
+      <BankAccount>
+        <accountStatus>OPENED</accountStatus>
+        <amount>5000.0</amount>
+        <createdAt>2026-12-27 19:03:57</createdAt>
+        <customer>
+          <firstname>Sara</firstname>
+          <id>5</id>
+          <identityRef>A500</identityRef>
+          <lastname>Alami</lastname>
+          <username>user5</username>
+        </customer>
+        <id>6</id>
+        <message>RIB number [RIB_5] for the customer [A500] has been successfully created</message>
+        <rib>RIB_5</rib>
+      </BankAccount>
+    </ns2:createBankAccountResponse>
+  </soap:Body>
+</soap:Envelope>
+

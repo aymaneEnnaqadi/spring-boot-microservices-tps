@@ -1,0 +1,94 @@
+$ grpcurl -plaintext -proto bank.proto -d '{}' localhost:4444 BankService/customers
+{
+  "customers": [
+    {
+      "id": "1",
+      "username": "user1",
+      "identityRef": "A100",
+      "firstname": "FIRST_NAME1",
+      "lastname": "LAST_NAME1"
+    },
+    {
+      "id": "2",
+      "username": "user2",
+      "identityRef": "A200",
+      "firstname": "FIRST_NAME2",
+      "lastname": "LAST_NAME2"
+    },
+    {
+      "id": "5",
+      "username": "user5",
+      "identityRef": "A500",
+      "firstname": "Sara",
+      "lastname": "Alami"
+    },
+    {
+      "id": "4",
+      "username": "user4",
+      "identityRef": "A800",
+      "firstname": "FIRST_NAME8",
+      "lastname": "LAST_NAME8"
+    },
+    {
+      "id": "3",
+      "username": "user3",
+      "identityRef": "A900",
+      "firstname": "FIRST_NAME9",
+      "lastname": "LAST_NAME9"
+    }
+  ]
+}
+
+$ grpcurl -plaintext -proto bank.proto -d '{"rib":"RIB_5"}' localhost:4444 BankService/bankAccountByRib
+{
+  "bankAccount": {
+    "id": "6",
+    "rib": "RIB_5",
+    "amount": 6000,
+    "createdAt": "2026-12-27 19:03:57",
+    "accountStatus": "OPENED",
+    "customer": {
+      "id": "5",
+      "username": "user5",
+      "identityRef": "A500",
+      "firstname": "Sara",
+      "lastname": "Alami"
+    }
+  }
+}
+
+$ grpcurl -plaintext -proto bank.proto -d '{"rib":"RIB_5","dateFrom":"2020-01-01 00:00:00","dateTo":"2099-01-01 00:00:00"}' localhost:4444 BankService/getTransactions
+{
+  "transaction": [
+    {
+      "createdAt": "2026-12-27 19:03:58",
+      "transactionType": "CREDIT",
+      "amount": 1000,
+      "bankAccount": {
+        "id": "6",
+        "rib": "RIB_5",
+        "amount": 6000,
+        "createdAt": "2026-12-27 19:03:57",
+        "accountStatus": "OPENED",
+        "customer": {
+          "id": "5",
+          "username": "user5",
+          "identityRef": "A500",
+          "firstname": "Sara",
+          "lastname": "Alami"
+        }
+      },
+      "user": {
+        "username": "user1",
+        "firstname": "FIRST_NAME1",
+        "lastname": "LAST_NAME1"
+      }
+    }
+  ]
+}
+
+$ grpcurl -plaintext -proto bank.proto -d '{"username":"user5","identityRef":"A500"}' localhost:4444 BankService/createCustomer
+ERROR:
+  Code: InvalidArgument
+  Message: Customer with the same identity [A500] exist
+
