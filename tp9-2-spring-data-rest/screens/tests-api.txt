@@ -1,0 +1,312 @@
+$ curl -s -w '\n[HTTP %{http_code}]' http://localhost:18093/ecommerce
+{
+  "_embedded" : {
+    "articles" : [ {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/1"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/1{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/1/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_1",
+      "id" : 1,
+      "price" : 5000.0,
+      "quant" : 10.0
+    }, {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/2"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/2{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/2/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_2",
+      "id" : 2,
+      "price" : 6000.0,
+      "quant" : 20.0
+    }, {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/3"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/3{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/3/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_2",
+      "desc" : "Article_3",
+      "id" : 3,
+      "price" : 7000.0,
+      "quant" : 30.0
+    }, {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/4"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/4{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/4/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_2",
+      "desc" : "Article_4",
+      "id" : 4,
+      "price" : 8000.0,
+      "quant" : 40.0
+    }, {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/5"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/5{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/5/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_3",
+      "desc" : "Article_5",
+      "id" : 5,
+      "price" : 9000.0,
+      "quant" : 50.0
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce?page=0&size=20"
+    },
+    "profile" : {
+      "href" : "http://localhost:18093/profile/ecommerce"
+    },
+    "search" : {
+      "href" : "http://localhost:18093/ecommerce/search"
+    }
+  },
+  "page" : {
+    "number" : 0,
+    "size" : 20,
+    "totalElements" : 5,
+    "totalPages" : 1
+  }
+}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' http://localhost:18093/ecommerce/1
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce/1"
+    },
+    "article" : {
+      "href" : "http://localhost:18093/ecommerce/1{?projection}",
+      "templated" : true
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/ecommerce/1/categorie"
+    }
+  },
+  "description" : "Article_1",
+  "price" : 5000.0,
+  "quantity" : 10.0
+}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' http://localhost:18093/categories/1
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/categories/1"
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/categories/1"
+    },
+    "articles" : {
+      "href" : "http://localhost:18093/categories/1/articles{?projection}",
+      "templated" : true
+    }
+  },
+  "categorie" : "CATEGORIE_1",
+  "_embedded" : {
+    "articles" : [ {
+      "_links" : {
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/1/categorie"
+        },
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/1{?projection}",
+          "templated" : true
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_1",
+      "id" : 1,
+      "price" : 5000.0,
+      "quant" : 10.0
+    }, {
+      "_links" : {
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/2/categorie"
+        },
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/2{?projection}",
+          "templated" : true
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_2",
+      "id" : 2,
+      "price" : 6000.0,
+      "quant" : 20.0
+    } ]
+  }
+}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' -X POST http://localhost:18093/ecommerce -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{"description":"Article_6","price":10000,"quantity":60}'
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce/6"
+    },
+    "article" : {
+      "href" : "http://localhost:18093/ecommerce/6{?projection}",
+      "templated" : true
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/ecommerce/6/categorie"
+    }
+  },
+  "description" : "Article_6",
+  "price" : 10000.0,
+  "quantity" : 60.0
+}
+[HTTP 201]
+$ curl -s -w '\n[HTTP %{http_code}]' -X POST http://localhost:18093/categories -H 'Accept: application/json' -H 'Content-Type: application/json' -d '{"categorie":"CATEGORIE_4"}'
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/categories/4"
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/categories/4"
+    },
+    "articles" : {
+      "href" : "http://localhost:18093/categories/4/articles{?projection}",
+      "templated" : true
+    }
+  },
+  "categorie" : "CATEGORIE_4"
+}
+[HTTP 201]
+$ curl -s -w '\n[HTTP %{http_code}]' 'http://localhost:18093/ecommerce/1?projection=articleDTO'
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce/1"
+    },
+    "article" : {
+      "href" : "http://localhost:18093/ecommerce/1{?projection}",
+      "templated" : true
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/ecommerce/1/categorie"
+    }
+  },
+  "cat" : "CATEGORIE_1",
+  "desc" : "Article_1",
+  "id" : 1,
+  "price" : 5000.0,
+  "quant" : 10.0
+}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' 'http://localhost:18093/ecommerce/search/byCategorie?categorie=CATEGORIE_1'
+{
+  "_embedded" : {
+    "articles" : [ {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/1"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/1{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/1/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_1",
+      "id" : 1,
+      "price" : 5000.0,
+      "quant" : 10.0
+    }, {
+      "_links" : {
+        "self" : {
+          "href" : "http://localhost:18093/ecommerce/2"
+        },
+        "article" : {
+          "href" : "http://localhost:18093/ecommerce/2{?projection}",
+          "templated" : true
+        },
+        "categorie" : {
+          "href" : "http://localhost:18093/ecommerce/2/categorie"
+        }
+      },
+      "cat" : "CATEGORIE_1",
+      "desc" : "Article_2",
+      "id" : 2,
+      "price" : 6000.0,
+      "quant" : 20.0
+    } ]
+  },
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce/search/byCategorie?categorie=CATEGORIE_1"
+    }
+  }
+}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' -X PUT http://localhost:18093/ecommerce/6/categorie -H 'Content-Type: text/uri-list' -d 'http://localhost:18093/categories/4'
+
+[HTTP 204]
+$ curl -s -w '\n[HTTP %{http_code}]' 'http://localhost:18093/ecommerce/6?projection=articleDTO'
+{
+  "_links" : {
+    "self" : {
+      "href" : "http://localhost:18093/ecommerce/6"
+    },
+    "article" : {
+      "href" : "http://localhost:18093/ecommerce/6{?projection}",
+      "templated" : true
+    },
+    "categorie" : {
+      "href" : "http://localhost:18093/ecommerce/6/categorie"
+    }
+  },
+  "cat" : "CATEGORIE_4",
+  "desc" : "Article_6",
+  "id" : 6,
+  "price" : 10000.0,
+  "quant" : 60.0
+}
+[HTTP 200]
