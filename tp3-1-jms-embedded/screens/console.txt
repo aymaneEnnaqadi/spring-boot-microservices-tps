@@ -1,0 +1,4 @@
+INFO --- [messaging-jms] [           main] m.f.j.m.MessagingJmsApplication          : Started MessagingJmsApplication in 3.701 seconds (process running for 5.18)
+*** Envoi du message
+*** Message envoyé
+message reçu: <Email(to=info@example.com, body=Hello from Spring JMS Artemis)>
