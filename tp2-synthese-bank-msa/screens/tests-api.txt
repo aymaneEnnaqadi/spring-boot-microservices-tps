@@ -1,0 +1,24 @@
+$ curl -s localhost:8888/account-service/default
+{"name":"account-service","profiles":["default"],"label":null,"version":"a5bc0eb577fb89e9c13fa06fe5bac85b4dfe3c1f","state":"","propertySources":[{"name":"file:///chemin/vers/clone/tp2-synthese-bank-msa/bank-config/account-service.properties","source":{"spring.datasource.url":"jdbc:h2:mem:account-db","spring.h2.console.enabled":"true"}},{"name":"file:///chemin/vers/clone/tp2-synthese-bank-msa/bank-config/application.properties","source":{"eureka.instance.prefer-ip-address":"true","eureka.client.service-url.defaultZone":"${DISCOVERY_SERVICE_URL:http://localhost:8761/eureka}","springdoc.api-docs.path":"/api-docs","springdoc.swagger-ui.path":"/swagger-ui.html","management.endpoints.web.exposure.include":"*"}}]}
+$ curl -s localhost:8084/customers
+[{"id":1,"firstName":"Mohammadi","lastName":"Imane","email":"imane@example.com"},{"id":2,"firstName":"Ismaili","lastName":"Aymane","email":"aymane@example.com"}]
+$ curl -s localhost:18083/api/accounts
+[{"id":"52dbff98-ff78-465a-bace-dc7c1eee42fc","balance":49062.164098671405,"createdAt":"2026-12-27","type":"CURRENT_ACCOUNT","currency":"MAD","customerId":1,"customer":null},{"id":"52fe4b7e-44c4-40c4-9b49-eb8ce388b5b4","balance":22359.383387371894,"createdAt":"2026-12-27","type":"SAVING_ACCOUNT","currency":"MAD","customerId":1,"customer":null},{"id":"b71e7e85-e67e-4bb7-8409-e16eb0eea0a9","balance":46743.82606254567,"createdAt":"2026-12-27","type":"CURRENT_ACCOUNT","currency":"MAD","customerId":2,"customer":null},{"id":"f85dc951-6a56-4b4d-b036-b6fd0ec99585","balance":19919.89946311687,"createdAt":"2026-12-27","type":"SAVING_ACCOUNT","currency":"MAD","customerId":2,"customer":null}]
+$ curl -s localhost:18083/api/accounts/52dbff98-ff78-465a-bace-dc7c1eee42fc
+{"id":"52dbff98-ff78-465a-bace-dc7c1eee42fc","balance":49062.164098671405,"createdAt":"2026-12-27","type":"CURRENT_ACCOUNT","currency":"MAD","customerId":1,"customer":{"id":1,"firstName":"Mohammadi","lastName":"Imane"}}
+$ curl -s localhost:9999/CUSTOMER-SERVICE/customers/1
+{"id":1,"firstName":"Mohammadi","lastName":"Imane","email":"imane@example.com"}
+$ curl -s http://localhost:9999/ACCOUNT-SERVICE/api/accounts/52dbff98-ff78-465a-bace-dc7c1eee42fc
+{"id":"52dbff98-ff78-465a-bace-dc7c1eee42fc","balance":49062.164098671405,"createdAt":"2026-12-27","type":"CURRENT_ACCOUNT","currency":"MAD","customerId":1,"customer":{"id":1,"firstName":"Mohammadi","lastName":"Imane"}}
+$ curl -s localhost:9999/CUSTOMER-SERVICE/configTest
+{"defaultCurrency":"MAD","defaultLocation":"Casablanca","defaultLanguage":"Arabic"}
+# Apres commit de location=Rabat et language=French dans bank-config :
+$ curl -s localhost:8084/configTest
+{"defaultCurrency":"MAD","defaultLocation":"Casablanca","defaultLanguage":"Arabic"}
+$ curl -s -X POST localhost:8084/actuator/refresh
+["config.client.version","customer.service.default.location","customer.service.default.language"]
+$ curl -s localhost:8084/configTest
+{"defaultCurrency":"MAD","defaultLocation":"Rabat","defaultLanguage":"French"}
+# customer-service arrete : methode de repli Resilience4J
+$ curl -s http://localhost:9999/ACCOUNT-SERVICE/api/accounts/52dbff98-ff78-465a-bace-dc7c1eee42fc
+{"id":"52dbff98-ff78-465a-bace-dc7c1eee42fc","balance":49062.164098671405,"createdAt":"2026-12-27","type":"CURRENT_ACCOUNT","currency":"MAD","customerId":1,"customer":{"id":1,"firstName":"Source not available","lastName":"Source not available"}}
