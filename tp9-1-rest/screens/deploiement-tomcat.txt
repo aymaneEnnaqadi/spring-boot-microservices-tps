@@ -1,0 +1,4 @@
+$ docker run -d --rm --name tp-tomcat -p 18096:8080 -v "$PWD/target/tp2rest-0.0.1-SNAPSHOT.war":/usr/local/tomcat/webapps/tp1.war:ro tomcat:11-jdk17
+$ curl -s -w '\n[HTTP %{http_code}]\n' localhost:18096/tp1/api/articles/id/1
+{"id":1,"description":"PC PORTABLE HP I7","price":15000.0,"quantity":10.0}
+[HTTP 200]
