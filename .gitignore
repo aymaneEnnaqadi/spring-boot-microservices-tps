@@ -1,0 +1,9 @@
+target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+# rapport genere a chaque execution du TP 4 (un exemplaire est dans screens/)
+/tp4-spring-batch/rapport-clients.pdf
