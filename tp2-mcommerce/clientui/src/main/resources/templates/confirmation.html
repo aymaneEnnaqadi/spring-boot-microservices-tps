@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Mcommerce</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center my-4"><a href="/" class="text-dark">Application Mcommerce</a></h1>
+    <div class="text-center">
+        <div th:if="${paiementOk}" class="alert alert-success">Paiement Accepté</div>
+        <div th:unless="${paiementOk}" class="alert alert-danger">Paiement Refusé (commande déjà payée ?)</div>
+        <a href="/" class="btn btn-link">Retour aux produits</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Mcommerce</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center my-4"><a href="/" class="text-dark">Application Mcommerce</a></h1>
+    <div class="text-center">
+        <p>Commande n° <b th:text="${commande.id}">1</b> créée, montant : <b th:text="${montant} + ' DH'">0</b></p>
+        <p class="text-muted">Ici l'utilisateur choisirait normalement un moyen de paiement et saisirait sa carte.
+            Pour rester simple, un numéro de carte est généré au hasard.</p>
+        <a th:href="@{|/payer-commande/${commande.id}/${montant}|}" class="btn btn-success">Payer Ma Commande</a>
+    </div>
+</div>
+</body>
+</html>

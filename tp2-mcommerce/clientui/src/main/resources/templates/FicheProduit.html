@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Application Mcommerce</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/4.0.0-2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center my-4"><a href="/" class="text-dark">Application Mcommerce</a></h1>
+    <div class="text-center">
+        <h3 th:text="${produit.titre}">Titre</h3>
+        <p th:text="${produit.description}">Description</p>
+        <p class="font-weight-bold" th:text="${produit.prix} + ' DH'">Prix</p>
+        <a th:href="@{|/commander-produit/${produit.id}/${produit.prix}|}" class="btn btn-primary">COMMANDER</a>
+    </div>
+</div>
+</body>
+</html>

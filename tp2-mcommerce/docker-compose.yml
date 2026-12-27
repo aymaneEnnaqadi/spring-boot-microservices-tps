@@ -1,0 +1,92 @@
+# MCommerce stack: config-server -> eureka-server -> produits (x2), commandes, paiement -> gateway-service, clientui
+# Start:  docker compose up --build
+# Stop:   docker compose down
+#
+# Inside Docker, "localhost" means the container itself, so services reach each other
+# by their service name (config-server, eureka-server). The URLs below override the
+# localhost defaults in application.properties and in the GitHub config repo.
+
+x-healthcheck: &tcp-check
+  interval: 5s
+  timeout: 3s
+  retries: 40
+  start_period: 10s
+
+x-client-env: &client-env
+  CONFIG_SERVER_URL: http://config-server:9101
+  EUREKA_URL: http://eureka-server:9102/eureka/
+  # Register the container IP in Eureka (the container hostname isn't reachable by others)
+  EUREKA_INSTANCE_PREFER_IP_ADDRESS: "true"
+
+services:
+  config-server:
+    build: ./config-server
+    ports: ["9101:9101"]
+    healthcheck:
+      <<: *tcp-check
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/9101"]
+
+  eureka-server:
+    build: ./eureka-server
+    ports: ["9102:9102"]
+    environment:
+      CONFIG_SERVER_URL: http://config-server:9101
+    depends_on:
+      config-server: { condition: service_healthy }
+    healthcheck:
+      <<: *tcp-check
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/9102"]
+
+  # Instance 1 of the products service (port 9001 comes from the GitHub config)
+  produits-1:
+    build: ./microservice-produits
+    image: mcommerce/microservice-produits
+    ports: ["9001:9001"]
+    environment:
+      <<: *client-env
+    depends_on:
+      eureka-server: { condition: service_healthy }
+
+  # Instance 2: same image, port forced to 9011 (the "clone" step of the TP)
+  produits-2:
+    image: mcommerce/microservice-produits
+    pull_policy: never   # built by produits-1, never pulled from Docker Hub
+    ports: ["9011:9011"]
+    environment:
+      <<: *client-env
+      SERVER_PORT: "9011"
+    depends_on:
+      produits-1: { condition: service_started }
+
+  gateway-service:
+    build: ./gateway-service
+    ports: ["9999:9999"]
+    environment:
+      <<: *client-env
+    depends_on:
+      eureka-server: { condition: service_healthy }
+
+  # ---------- TP 2.6: OpenFeign ----------
+  microservice-commandes:
+    build: ./microservice-commandes
+    ports: ["9002:9002"]
+    environment:
+      <<: *client-env
+    depends_on:
+      eureka-server: { condition: service_healthy }
+
+  microservice-paiement:
+    build: ./microservice-paiement
+    ports: ["9003:9003"]
+    environment:
+      <<: *client-env
+    depends_on:
+      eureka-server: { condition: service_healthy }
+
+  clientui:
+    build: ./clientui
+    ports: ["8080:8080"]
+    environment:
+      <<: *client-env
+    depends_on:
+      eureka-server: { condition: service_healthy }

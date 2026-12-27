@@ -1,0 +1,34 @@
+$ curl -s http://localhost:19101/microservice-produits/default
+{"name":"microservice-produits","profiles":["default"],"label":null,"version":"4beb54de8b161894eeac935f46c9d11c5309c7aa","state":"","propertySources":[{"name":"file:///chemin/vers/clone/tp2-mcommerce/config-repo/microservice-produits.properties","source":{"server.port":"9001","spring.h2.console.enabled":"true","spring.datasource.url":"jdbc:h2:mem:testdb","spring.datasource.username":"sa","spring.datasource.password":"","spring.jpa.show-sql":"true","spring.jpa.hibernate.ddl-auto":"update","mes-configs.limitDeProduits":"5","eureka.client.serviceUrl.defaultZone":"${EUREKA_URL:http://localhost:9102/eureka/}"}}]}
+$ curl -s -w '\n[HTTP %{http_code}]' localhost:9001/Produits/1
+{"id":1,"titre":"Laptop","description":"Dell","image":"laptop.jpg","prix":8500.0}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' localhost:9001/Produits/2000
+{"timestamp":"2026-12-27T19:39:38.213Z","status":404,"error":"Not Found","path":"/Produits/2000"}
+[HTTP 404]
+$ curl -s localhost:9001/Produits | grep -o '"id"' | wc -l
+       5
+
+# TP 2.2 : limitDeProduits passe de 5 a 2 dans Git, puis refresh sans redemarrage
+$ curl -s -X POST localhost:9001/actuator/refresh
+["config.client.version","mes-configs.limitDeProduits"]
+$ curl -s localhost:9001/Produits | grep -o '"id"' | wc -l
+       2
+
+# TP 2.4 : passage par la gateway
+$ curl -s -o /dev/null -w '%{http_code}' localhost:9999/microservice-produits/Produits
+200
+$ curl -s -o /dev/null -w '%{http_code}' localhost:9999/microservice-produits/Produits
+200
+$ curl -s -o /dev/null -w '%{http_code}' localhost:9999/microservice-produits/Produits
+200
+$ curl -s -o /dev/null -w '%{http_code}' localhost:9999/microservice-produits/Produits
+200
+# journal de la gateway (MyLogFilter)
+Requête interceptée ! L'URL est : http://localhost:9999/microservice-produits/Produits
+Requête interceptée ! L'URL est : http://localhost:9999/microservice-produits/Produits
+# TP 2.6 : la commande est marquee payee par microservice-paiement (OpenFeign)
+$ curl -s localhost:9002/commandes
+[{"id":1,"productId":1,"dateCommande":"2026-12-27T19:39:58.432Z","quantite":1,"commandePayee":true}]
+$ curl -s localhost:9003/paiement
+[{"id":1,"idCommande":1,"montant":22.0,"numeroCarte":7008164862699434}]
