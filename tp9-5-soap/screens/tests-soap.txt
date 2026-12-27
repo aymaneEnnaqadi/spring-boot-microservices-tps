@@ -1,0 +1,83 @@
+# getAll
+<p:getAll/>
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:getAllResponse xmlns:ns2="http://presentation.soap.formations.ma/">
+      <Article>
+        <description>Article_1</description>
+        <id>1</id>
+        <price>12000.0</price>
+        <quantity>10.0</quantity>
+      </Article>
+      <Article>
+        <description>Article_2</description>
+        <id>2</id>
+        <price>13000.0</price>
+        <quantity>20.0</quantity>
+      </Article>
+      <Article>
+        <description>Article_3</description>
+        <id>3</id>
+        <price>13000.0</price>
+        <quantity>30.0</quantity>
+      </Article>
+      <Article>
+        <description>Article_4</description>
+        <id>4</id>
+        <price>14000.0</price>
+        <quantity>40.0</quantity>
+      </Article>
+      <Article>
+        <description>Article_5</description>
+        <id>5</id>
+        <price>15000.0</price>
+        <quantity>50.0</quantity>
+      </Article>
+    </ns2:getAllResponse>
+  </S:Body>
+</S:Envelope>
+
+# getById
+<p:getById><arg0>2</arg0></p:getById>
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:getByIdResponse xmlns:ns2="http://presentation.soap.formations.ma/">
+      <Article>
+        <description>Article_2</description>
+        <id>2</id>
+        <price>13000.0</price>
+        <quantity>20.0</quantity>
+      </Article>
+    </ns2:getByIdResponse>
+  </S:Body>
+</S:Envelope>
+
+# saveArticle
+<p:saveArticle><article><id>6</id><description>Article_6</description><price>32000</price><quantity>55</quantity></article></p:saveArticle>
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:saveArticleResponse xmlns:ns2="http://presentation.soap.formations.ma/">
+      <Article>
+        <description>Article_6</description>
+        <id>6</id>
+        <price>32000.0</price>
+        <quantity>55.0</quantity>
+      </Article>
+    </ns2:saveArticleResponse>
+  </S:Body>
+</S:Envelope>
+
+# deleteById
+<p:deleteById><arg0>6</arg0></p:deleteById>
+<?xml version="1.0" encoding="UTF-8"?>
+<S:Envelope xmlns:S="http://schemas.xmlsoap.org/soap/envelope/">
+  <S:Body>
+    <ns2:deleteByIdResponse xmlns:ns2="http://presentation.soap.formations.ma/">
+      <return>Article with id=6 is removed with success</return>
+    </ns2:deleteByIdResponse>
+  </S:Body>
+</S:Envelope>
+
