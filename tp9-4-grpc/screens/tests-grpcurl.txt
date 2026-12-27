@@ -1,0 +1,25 @@
+$ grpcurl -plaintext -proto calculator.proto -d '{"a":15,"b":35}' localhost:9999 CalculatorService/sum
+{
+  "a": 15,
+  "b": 35,
+  "result": 50
+}
+
+$ grpcurl -plaintext -proto calculator.proto -d '{"a":1}{"a":2}{"a":3}' localhost:9999 CalculatorService/performStream
+{
+  "result": 6,
+  "receivedData": [
+    1,
+    2,
+    3
+  ]
+}
+
+$ grpcurl -plaintext -proto calculator.proto -d '{"a":4}{"a":5}' localhost:9999 CalculatorService/fullStream
+{
+  "result": 16
+}
+{
+  "result": 25
+}
+

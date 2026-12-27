@@ -1,0 +1,72 @@
+Waiting data ...
+#######
+a: 10.0
+b: 20.0
+result: 30.0
+type: "a + b"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -10.0
+type: "a - b"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: 200.0
+type: "a * b"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: 0.5
+type: "a / b"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: 900.0
+type: "(a + b)*(a + b)"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -1.0
+type: "No operation is performed by the server"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -1.0
+type: "No operation is performed by the server"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -1.0
+type: "No operation is performed by the server"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -1.0
+type: "No operation is performed by the server"
+
+#######
+#######
+a: 10.0
+b: 20.0
+result: -1.0
+type: "No operation is performed by the server"
+
+#######
+FIN...
