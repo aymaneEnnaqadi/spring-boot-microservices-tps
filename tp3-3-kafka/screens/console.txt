@@ -1,0 +1,15 @@
+INFO --- [kafkaBroker] [io-18092-exec-2] m.f.j.k.producer.CommandeProducer        : Commande envoyée : Commande(id=1, produit=PC Portable, quantite=10)
+INFO --- [kafkaBroker] [ntainer#2-0-C-1] m.f.j.k.mailconsumer.MailConsumer        : Mail envoyé pour : PC Portable
+INFO --- [kafkaBroker] [ntainer#0-0-C-1] m.f.j.k.consumer1.StockConsumer          : Serveur Stock 1: PC Portable
+INFO --- [kafkaBroker] [io-18092-exec-3] m.f.j.k.producer.CommandeProducer        : Commande envoyée : Commande(id=2, produit=Ecran, quantite=10)
+INFO --- [kafkaBroker] [ntainer#2-0-C-1] m.f.j.k.mailconsumer.MailConsumer        : Mail envoyé pour : Ecran
+INFO --- [kafkaBroker] [ntainer#1-0-C-1] m.f.j.k.consumer2.StockConsumer2         : Serveur Stock 2: Ecran
+INFO --- [kafkaBroker] [io-18092-exec-4] m.f.j.k.producer.CommandeProducer        : Commande envoyée : Commande(id=3, produit=Souris, quantite=10)
+INFO --- [kafkaBroker] [ntainer#1-0-C-1] m.f.j.k.consumer2.StockConsumer2         : Serveur Stock 2: Souris
+INFO --- [kafkaBroker] [ntainer#2-0-C-1] m.f.j.k.mailconsumer.MailConsumer        : Mail envoyé pour : Souris
+INFO --- [kafkaBroker] [io-18092-exec-5] m.f.j.k.producer.CommandeProducer        : Commande envoyée : Commande(id=4, produit=Clavier, quantite=10)
+INFO --- [kafkaBroker] [ntainer#2-0-C-1] m.f.j.k.mailconsumer.MailConsumer        : Mail envoyé pour : Clavier
+INFO --- [kafkaBroker] [ntainer#0-0-C-1] m.f.j.k.consumer1.StockConsumer          : Serveur Stock 1: Clavier
+INFO --- [kafkaBroker] [io-18092-exec-6] m.f.j.k.producer.CommandeProducer        : Commande envoyée : Commande(id=5, produit=Camera, quantite=10)
+INFO --- [kafkaBroker] [ntainer#0-0-C-1] m.f.j.k.consumer1.StockConsumer          : Serveur Stock 1: Camera
+INFO --- [kafkaBroker] [ntainer#2-0-C-1] m.f.j.k.mailconsumer.MailConsumer        : Mail envoyé pour : Camera

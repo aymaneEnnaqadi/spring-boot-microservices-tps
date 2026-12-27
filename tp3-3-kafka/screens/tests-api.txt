@@ -1,0 +1,23 @@
+$ curl -s -X POST http://localhost:18092/commandes -H 'Content-Type: application/json' -d '{"id":"1","produit":"PC Portable","quantite":10}'
+Commande envoyée
+$ curl -s -X POST http://localhost:18092/commandes -H 'Content-Type: application/json' -d '{"id":"2","produit":"Ecran","quantite":10}'
+Commande envoyée
+$ curl -s -X POST http://localhost:18092/commandes -H 'Content-Type: application/json' -d '{"id":"3","produit":"Souris","quantite":10}'
+Commande envoyée
+$ curl -s -X POST http://localhost:18092/commandes -H 'Content-Type: application/json' -d '{"id":"4","produit":"Clavier","quantite":10}'
+Commande envoyée
+$ curl -s -X POST http://localhost:18092/commandes -H 'Content-Type: application/json' -d '{"id":"5","produit":"Camera","quantite":10}'
+Commande envoyée
+$ docker exec tp-kafka kafka-topics --bootstrap-server localhost:9092 --describe --topic commandes
+Topic: commandes	TopicId: gBRh2XLVRkGVENyOrsqO3Q	PartitionCount: 3	ReplicationFactor: 1	Configs: 
+	Topic: commandes	Partition: 0	Leader: 1	Replicas: 1	Isr: 1
+	Topic: commandes	Partition: 1	Leader: 1	Replicas: 1	Isr: 1
+	Topic: commandes	Partition: 2	Leader: 1	Replicas: 1	Isr: 1
+
+$ docker exec tp-kafka kafka-consumer-groups --bootstrap-server localhost:9092 --describe --group stock-group
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                                 HOST            CLIENT-ID
+stock-group     commandes       0          2               2               0               consumer-stock-group-2-69b37db7-cc51-407f-92a0-561374c7c644 /172.28.0.1     consumer-stock-group-2
+stock-group     commandes       1          1               1               0               consumer-stock-group-2-69b37db7-cc51-407f-92a0-561374c7c644 /172.28.0.1     consumer-stock-group-2
+stock-group     commandes       2          2               2               0               consumer-stock-group-3-ea97d5ce-4215-4ffe-9888-0607173f407d /172.28.0.1     consumer-stock-group-3
+
