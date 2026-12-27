@@ -1,0 +1,52 @@
+$ curl -s http://localhost:18080/test1
+Hello world
+$ curl -s http://localhost:18080/test2
+[1,22,44,55]
+$ curl -sN http://localhost:18080/test3
+data: 1
+
+data: 2
+
+data: 3
+
+data: 4
+
+data: 5
+
+data: 6
+
+data: 7
+
+
+$ curl -s -w '
+' http://localhost:18080/test http://localhost:18080/test http://localhost:18080/test
+reactor-http-nio-6
+reactor-http-nio-6
+reactor-http-nio-6
+
+$ curl -s -X POST http://localhost:18080/employees -H 'Content-Type: application/json' -d '{"name":"EMPLOYEE_1","fonction":"FONCTION_1","salaire":10000}'
+{"id":1,"name":"EMPLOYEE_1","fonction":"FONCTION_1","salaire":10000.0}
+$ curl -s -X POST http://localhost:18080/employees -H 'Content-Type: application/json' -d '{"name":"EMPLOYEE_2","fonction":"FONCTION_2","salaire":20000}'
+{"id":2,"name":"EMPLOYEE_2","fonction":"FONCTION_2","salaire":20000.0}
+$ curl -s -X POST http://localhost:18080/employees -H 'Content-Type: application/json' -d '{"name":"EMPLOYEE_3","fonction":"FONCTION_3","salaire":30000}'
+{"id":3,"name":"EMPLOYEE_3","fonction":"FONCTION_3","salaire":30000.0}
+$ curl -sN http://localhost:18080/employees
+data: {"id":1,"name":"EMPLOYEE_1","fonction":"FONCTION_1","salaire":10000.0}
+
+data: {"id":2,"name":"EMPLOYEE_2","fonction":"FONCTION_2","salaire":20000.0}
+
+data: {"id":3,"name":"EMPLOYEE_3","fonction":"FONCTION_3","salaire":30000.0}
+
+
+$ curl -s -X PUT http://localhost:18080/employees/1 -H 'Content-Type: application/json' -d '{"name":"EMPLOYEE_1","fonction":"NEW_FONCTION","salaire":15000}'
+{"id":1,"name":"EMPLOYEE_1","fonction":"NEW_FONCTION","salaire":15000.0}
+$ curl -s http://localhost:18080/employees/1
+{"id":1,"name":"EMPLOYEE_1","fonction":"NEW_FONCTION","salaire":15000.0}
+$ curl -s 'http://localhost:18080/employees/salaire?min=8000&max=25000'
+[{"id":1,"name":"EMPLOYEE_1","fonction":"NEW_FONCTION","salaire":15000.0},{"id":2,"name":"EMPLOYEE_2","fonction":"FONCTION_2","salaire":20000.0}]
+$ curl -s -o /dev/null -w '%{http_code}' -X DELETE http://localhost:18080/employees/2
+204
+$ curl -s -o /dev/null -w '%{http_code}' -X DELETE http://localhost:18080/employees
+204
+$ curl -sN -w '%{http_code}' http://localhost:18080/employees
+200
