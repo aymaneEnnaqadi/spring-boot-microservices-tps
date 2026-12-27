@@ -1,0 +1,12 @@
+Début lecture
+INFO --- [springBatchTp] [           main] m.f.b.s.SpringBatchTpApplication         : Started SpringBatchTpApplication in 12.869 seconds (process running for 13.906)
+INFO --- [springBatchTp] [           main] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=clientJob]] launched with the following parameters: [{}]
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Executing step: [importClientStep]
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Step: [importClientStep] executed in 101ms
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Executing step: [statisticsStep]
+Nombre total clients : 3
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Step: [statisticsStep] executed in 988ms
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Executing step: [pdfReportStep]
+Rapport PDF généré.
+INFO --- [springBatchTp] [           main] o.s.batch.core.step.AbstractStep         : Step: [pdfReportStep] executed in 379ms
+INFO --- [springBatchTp] [           main] o.s.b.c.l.s.TaskExecutorJobLauncher      : Job: [SimpleJob: [name=clientJob]] completed with the following parameters: [{}] and the following status: [COMPLETED] in 1s641ms
