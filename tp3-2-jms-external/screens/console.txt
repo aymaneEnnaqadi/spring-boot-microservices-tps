@@ -1,0 +1,14 @@
+INFO --- [tpJms] [io-18091-exec-2] m.f.msa.tpjms.producer.CommandeProducer  : ➡ Envoi sur la queue jms.command : Commande[id=CMD-001, client=Alice, montant=99.90]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-001, client=Alice, montant=99.90]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ✅ Commande CMD-001 traitée pour Alice
+INFO --- [tpJms] [io-18091-exec-3] m.f.msa.tpjms.producer.CommandeProducer  : 📢 Publication sur le topic notifications.topic : Promo du jour
+INFO --- [tpJms] [ntContainer#1-1] m.f.msa.tpjms.consumer.CommandeConsumer  : 📧 [Abonné Email] a reçu : Promo du jour
+INFO --- [tpJms] [ntContainer#2-1] m.f.msa.tpjms.consumer.CommandeConsumer  : 📱 [Abonné SMS] a reçu : Promo du jour
+INFO --- [tpJms] [io-18091-exec-4] m.f.msa.tpjms.producer.CommandeProducer  : ➡ Envoi sur la queue jms.command : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]
+INFO --- [tpJms] [ntContainer#0-1] m.f.msa.tpjms.consumer.CommandeConsumer  : ⬅ Commande reçue : Commande[id=CMD-ERR, client=Bob, montant=-5]

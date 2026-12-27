@@ -1,0 +1,6 @@
+$ curl -s -X POST http://localhost:18091/api/commandes -H 'Content-Type: application/json' -d '{"id":"CMD-001","client":"Alice","montant":99.90}'
+Commande envoyée : CMD-001
+$ curl -s -X POST 'http://localhost:18091/api/notifications?message=Promo%20du%20jour'
+Notification publiée
+$ curl -s -X POST http://localhost:18091/api/commandes -H 'Content-Type: application/json' -d '{"id":"CMD-ERR","client":"Bob","montant":-5}'
+Commande envoyée : CMD-ERR
