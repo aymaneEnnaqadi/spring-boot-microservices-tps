@@ -1,4 +1,4 @@
-# TP Framework JEE et microservices
+# TP Spring Boot et microservices
 
 12 travaux pratiques du cours « Framework JEE & Microservices ». Chaque dossier contient le code, un README (lancement, tests, différences avec le document) et les résultats dans `screens/`.
 
