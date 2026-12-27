@@ -1,0 +1,230 @@
+# { customers { username identityRef firstname lastname bankAccounts { rib amount } } }
+{
+    "data": {
+        "customers": [
+            {
+                "username": "user1",
+                "identityRef": "A100",
+                "firstname": "FIRST_NAME1",
+                "lastname": "LAST_NAME1",
+                "bankAccounts": [
+                    {
+                        "rib": "RIB_1",
+                        "amount": 969500.0
+                    },
+                    {
+                        "rib": "RIB_11",
+                        "amount": 2000300.0
+                    }
+                ]
+            },
+            {
+                "username": "user2",
+                "identityRef": "A200",
+                "firstname": "FIRST_NAME2",
+                "lastname": "LAST_NAME2",
+                "bankAccounts": [
+                    {
+                        "rib": "RIB_2",
+                        "amount": 2009700.0
+                    }
+                ]
+            },
+            {
+                "username": "user4",
+                "identityRef": "A800",
+                "firstname": "FIRST_NAME8",
+                "lastname": "LAST_NAME8",
+                "bankAccounts": [
+                    {
+                        "rib": "RIB_8",
+                        "amount": 500.0
+                    }
+                ]
+            },
+            {
+                "username": "user3",
+                "identityRef": "A900",
+                "firstname": "FIRST_NAME9",
+                "lastname": "LAST_NAME9",
+                "bankAccounts": [
+                    {
+                        "rib": "RIB_9",
+                        "amount": -5000.0
+                    }
+                ]
+            }
+        ]
+    }
+}
+
+# { customerByIdentity(identity: "A200") { username firstname bankAccounts { rib amount accountStatus } } }
+{
+    "data": {
+        "customerByIdentity": {
+            "username": "user2",
+            "firstname": "FIRST_NAME2",
+            "bankAccounts": [
+                {
+                    "rib": "RIB_2",
+                    "amount": 2009700.0,
+                    "accountStatus": "OPENED"
+                }
+            ]
+        }
+    }
+}
+
+# { bankAccounts { rib amount createdAt accountStatus customer { identityRef } } }
+{
+    "data": {
+        "bankAccounts": [
+            {
+                "rib": "RIB_1",
+                "amount": 969500.0,
+                "createdAt": "2026-12-27 18:59:42",
+                "accountStatus": "OPENED",
+                "customer": {
+                    "identityRef": "A100"
+                }
+            },
+            {
+                "rib": "RIB_11",
+                "amount": 2000300.0,
+                "createdAt": "2026-12-27 18:59:42",
+                "accountStatus": "OPENED",
+                "customer": {
+                    "identityRef": "A100"
+                }
+            },
+            {
+                "rib": "RIB_2",
+                "amount": 2009700.0,
+                "createdAt": "2026-12-27 18:59:42",
+                "accountStatus": "OPENED",
+                "customer": {
+                    "identityRef": "A200"
+                }
+            },
+            {
+                "rib": "RIB_9",
+                "amount": -5000.0,
+                "createdAt": "2026-12-27 18:59:42",
+                "accountStatus": "OPENED",
+                "customer": {
+                    "identityRef": "A900"
+                }
+            },
+            {
+                "rib": "RIB_8",
+                "amount": 500.0,
+                "createdAt": "2026-12-27 18:59:42",
+                "accountStatus": "OPENED",
+                "customer": {
+                    "identityRef": "A800"
+                }
+            }
+        ]
+    }
+}
+
+# { bankAccountByRib(rib: "RIB_1") { rib amount customer { username } } }
+{
+    "data": {
+        "bankAccountByRib": {
+            "rib": "RIB_1",
+            "amount": 969500.0,
+            "customer": {
+                "username": "user1"
+            }
+        }
+    }
+}
+
+# { getTransactions(rib: "RIB_1", dateFrom: "2020-01-01 00:00:00", dateTo: "2099-01-01 00:00:00") { createdAt transactionType amount user { username } } }
+{
+    "data": {
+        "getTransactions": [
+            {
+                "createdAt": "2026-12-27 18:59:42",
+                "transactionType": "DEBIT",
+                "amount": 10000.0,
+                "user": {
+                    "username": "user1"
+                }
+            },
+            {
+                "createdAt": "2026-12-27 18:59:42",
+                "transactionType": "DEBIT",
+                "amount": 20000.0,
+                "user": {
+                    "username": "user1"
+                }
+            },
+            {
+                "createdAt": "2026-12-27 18:59:42",
+                "transactionType": "DEBIT",
+                "amount": 500.0,
+                "user": {
+                    "username": "user1"
+                }
+            }
+        ]
+    }
+}
+
+# mutation { createCustomer(dto: {username: "user5", identityRef: "A500", firstname: "Sara", lastname: "Alami"}) { message username } }
+{
+    "data": {
+        "createCustomer": {
+            "message": "Customer : [identity= A500,First Name= Sara, Last Name= Alami, username= user5] was created with success",
+            "username": "user5"
+        }
+    }
+}
+
+# mutation { addBankAccount(dto: {rib: "RIB_5", amount: 5000, customerIdentityRef: "A500"}) { message rib amount accountStatus } }
+{
+    "data": {
+        "addBankAccount": {
+            "message": "RIB number [RIB_5] for the customer [A500] has been successfully created",
+            "rib": "RIB_5",
+            "amount": 5000.0,
+            "accountStatus": "OPENED"
+        }
+    }
+}
+
+# mutation { addWirerTransfer(dto: {ribFrom: "RIB_1", ribTo: "RIB_5", amount: 1000, username: "user1"}) { message transactionFrom { transactionType amount } transactionTo { transactionType amount } } }
+{
+    "data": {
+        "addWirerTransfer": {
+            "message": "the transfer of an amount of 1000.0 from account RIB_1 to account RIB_5 was successfully done",
+            "transactionFrom": {
+                "transactionType": "DEBIT",
+                "amount": 1000.0
+            },
+            "transactionTo": {
+                "transactionType": "CREDIT",
+                "amount": 1000.0
+            }
+        }
+    }
+}
+
+# mutation { createCustomer(dto: {username: "user5", identityRef: "A500"}) { message } }
+{
+    "errors": [
+        {
+            "message": "Customer with the same identity [A500] exist",
+            "locations": [],
+            "extensions": {
+                "classification": "BAD_REQUEST"
+            }
+        }
+    ],
+    "data": {
+        "createCustomer": null
+    }
+}
+
