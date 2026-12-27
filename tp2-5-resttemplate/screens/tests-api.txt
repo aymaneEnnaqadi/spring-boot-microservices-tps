@@ -1,0 +1,14 @@
+$ curl -s -w '\n[HTTP %{http_code}]' -H 'Accept: application/json' localhost:9090/rest/emp
+[{"id":1,"firstName":"ALAMI","salaire":10000.0,"fonction":"INGENIEUR","dateAnniversaire":null},{"id":2,"firstName":"amrani","salaire":200000.0,"fonction":"DIRECTEUR","dateAnniversaire":null},{"id":3,"firstName":"Jamali","salaire":3000.0,"fonction":"Technicien","dateAnniversaire":null},{"id":4,"firstName":"KAOUTAR","salaire":20000.0,"fonction":"INGENIEUR","dateAnniversaire":null}]
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' -H 'Accept: application/json' localhost:9090/rest/emp/id/1
+{"id":1,"firstName":"ALAMI","salaire":10000.0,"fonction":"INGENIEUR","dateAnniversaire":null}
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' -H 'Accept: application/json' localhost:9090/rest/sort/salaire
+[{"id":3,"firstName":"Jamali","salaire":3000.0,"fonction":"Technicien","dateAnniversaire":null},{"id":1,"firstName":"ALAMI","salaire":10000.0,"fonction":"INGENIEUR","dateAnniversaire":null},{"id":4,"firstName":"KAOUTAR","salaire":20000.0,"fonction":"INGENIEUR","dateAnniversaire":null},{"id":2,"firstName":"amrani","salaire":200000.0,"fonction":"DIRECTEUR","dateAnniversaire":null}]
+[HTTP 200]
+$ curl -s -w '\n[HTTP %{http_code}]' -H 'Accept: application/json' localhost:9090/rest/pagination/0/2
+[{"id":3,"firstName":"Jamali","salaire":3000.0,"fonction":"Technicien","dateAnniversaire":null},{"id":1,"firstName":"ALAMI","salaire":10000.0,"fonction":"INGENIEUR","dateAnniversaire":null}]
+[HTTP 200]
+$ curl -s -H 'Accept: application/xml' localhost:9090/rest/emp
+<List><item><id>1</id><firstName>ALAMI</firstName><salaire>10000.0</salaire><fonction>INGENIEUR</fonction><dateAnniversaire/></item><item><id>2</id><firstName>amrani</firstName><salaire>200000.0</salaire><fonction>DIRECTEUR</fonction><dateAnniversaire/></item><item><id>3</id><firstName>Jamali</firstName><salaire>3000.0</salaire><fonction>Technicien</fonction><dateAnniversaire/></item><item><id>4</id><firstName>KAOUTAR</firstName><salaire>20000.0</salaire><fonction>INGENIEUR</fonction><dateAnniversaire/></item></List>

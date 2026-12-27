@@ -1,0 +1,19 @@
+# TP 2.5: front-end (JSP) --RestTemplate--> back-end (REST + H2)
+# Start: docker compose up -d --build     Stop: docker compose down
+services:
+  resttemplate-back:
+    build: ./resttemplate-back
+    ports: ["9090:9090"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", ": > /dev/tcp/127.0.0.1/9090"]
+      interval: 5s
+      retries: 40
+
+  resttemplate-front:
+    build: ./resttemplate-front
+    ports: ["9191:9191"]
+    environment:
+      # Inside Docker the back-end is reached by its service name, not localhost
+      BACK_URL: http://resttemplate-back:9090/rest/emp
+    depends_on:
+      resttemplate-back: { condition: service_healthy }
